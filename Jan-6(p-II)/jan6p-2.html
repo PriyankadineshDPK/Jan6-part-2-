@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>January-6(part-2)</title>
+    <style>
+        /*Task-35*/
+        input {
+    border: 2px solid #ccc;
+    padding: 8px;
+    margin-bottom: 10px;
+    display: block;
+  }
+  .field-error {
+    border-color: red !important;
+    background-color: #f0f290;
+  }
+/*Task-40*/
+ header, footer { background: #333; color: white; padding: 1rem; text-align: center; }
+        main { display: flex; flex: 1; padding: 20px; gap: 20px; }
+        article { flex: 3; background: #f4f4f4; padding: 15px; border-radius: 8px; }
+        aside { flex: 1; background: #e2e2e2; padding: 15px; border-radius: 8px; }
+        nav ul { list-style: none; padding: 0; display: flex; gap: 15px; justify-content: center; }
+        nav a { color: white; text-decoration: none; font-weight: bold; }
+/*Task-41*/
+.hidden {
+    display: none;
+  }
+  .toggle-section {
+    padding: 15px;
+    margin: 10px 0;
+    background-color: #cbd3f3;
+    border-radius: 5px;
+  }
+/*Task-44*/
+#status-msg {
+            padding: 15px;
+            text-align: center;
+            font-weight: bold;
+            display: none; 
+        }
+        .online-style { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .offline-style { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+/*Task-45*/
+   .highlight-required {
+    border: 2px solid #e74c3c !important;
+    background-color: #fdf2f2;
+    box-shadow: 0 0 5px rgba(231, 76, 60, 0.5);
+  }
+/*Task-47*/
+.no-scroll {
+            overflow: hidden;
+            padding-right: var(--scrollbar-width, 0px); 
+        }
+            body { height: 200vh; font-family: sans-serif; padding: 20px; }
+        button { position: fixed; top: 20px; right: 20px; padding: 10px 20px; cursor: pointer; }
+    /*Task-48*/
+            .container {
+            display: flex;
+            gap: 20px; 
+            padding: 20px;
+            font-family: sans-serif;
+        }
+        .column {
+            flex: 1; 
+            padding: 20px;
+            border-radius: 8px;
+            background-color: #f0f0f0;
+            border: 1px solid #ccc;
+        }
+        /*Task-49*/
+.success-msg {
+        display: none; 
+        color: #28a745;
+        font-size: 0.9em;
+        margin-left: 10px;
+    }
+
+    </style>
+</head>
+<body>
+  <h3>Task-31</h3>
+<ul id="nameList">
+  <li>Zara</li>
+  <li>Arun</li>
+  <li>Chitra</li>
+  <li>Bala</li>
+</ul>
+<button onclick="sortNames()">Sort Alphabetically</button>
+<script>
+function sortNames() {
+  const list = document.getElementById('nameList');  
+  const items = Array.from(list.getElementsByTagName('li'));
+  items.sort((a, b) => {
+    return a.textContent.localeCompare(b.textContent);
+  });
+  list.innerHTML = "";
+  items.forEach(item => list.appendChild(item));
+}
+</script><hr>
+<h3>Task-32</h3>
+<input type="number" id="myNumber" placeholder="Enter 1-100">
+<button onclick="checkRange()">Validate</button>
+<p id="result"></p>
+<script>
+function checkRange() {
+  const input = document.getElementById("myNumber");
+  const value = parseFloat(input.value); 
+  const status = document.getElementById("result");
+  const min = 1;
+  const max = 100;
+  if (isNaN(value)) {
+    status.innerText = "Please enter a valid number.";
+  } else if (value < min || value > max) {
+    status.innerText = `Value must be between ${min} and ${max}.`;
+    status.style.color = "red";
+  } else {
+    status.innerText = "Valid number!";
+    status.style.color = "green";
+  }
+}
+</script><hr>
+<h3>Task-33</h3>
+<div style="padding: 20px;">
+  <h1>Page Title</h1>
+  <p>This is a sample paragraph to demonstrate text direction switching.</p>
+  <button onclick="toggleDirection()">Switch to RTL / LTR</button>
+</div>
+<script>
+function toggleDirection() {
+  const root = document.documentElement;
+  if (root.dir === "rtl") {
+    root.dir = "ltr";
+  } else {
+    root.dir = "rtl";
+  }
+}
+</script><hr>
+<h3>Task-34</h3>
+<h1 id="status">Welcome!</h1>
+<p>Switch to another tab and come back to see a message.</p>
+<script>
+   document.addEventListener("visibilitychange", () => {
+    const status = document.getElementById("status");
+    if (document.hidden) {
+          console.log("User left the tab at: " + new Date().toLocaleTimeString());
+    } else {
+        status.textContent = "Welcome Back!";
+      status.style.color = "blue";
+      alert("You switched tabs! The time is currently " + new Date().toLocaleTimeString());
+    }
+  });
+</script><hr>
+<h3>Task-35</h3>
+<form id="registrationForm">
+  <input type="text" id="username" placeholder="Username" required>
+  <input type="email" id="email" placeholder="Email" required>
+  <button type="submit">Submit</button>
+</form>
+<script>
+  const form = document.getElementById('registrationForm');
+  form.addEventListener('submit', (event) => {
+    let hasError = false;
+    const inputs = form.querySelectorAll('input');
+    inputs.forEach(input => {
+        if (input.value.trim() === "") {
+        input.classList.add('field-error');
+        hasError = true;
+      } else {
+        input.classList.remove('field-error');
+      }
+    });
+    if (hasError) {
+      event.preventDefault();
+      alert("Please fill in all required fields.");
+    }
+  });
+  form.addEventListener('input', (event) => {
+    if (event.target.value.trim() !== "") {
+      event.target.classList.remove('field-error');
+    }
+  });
+</script><hr>
+<h3>Task-36</h3>
+<div id="container">
+  <p>First child</p>
+  <span>Second child</span>
+</div>
+<button onclick="clearDiv()">Remove All Children</button>
+<script>
+function clearDiv() {
+  const container = document.getElementById("container");
+  container.replaceChildren();
+}
+</script><hr>
+<h3>Task-36</h3>
+<div id="parentBox" style="border: 1px solid black; padding: 10px;">
+  <p>Child Element 1</p>
+  <p>Child Element 2</p>
+  <span>Child Element 3</span>
+</div>
+<br>
+<button onclick="removeAllChildren()">Clear Div</button>
+<script>
+function removeAllChildren() {
+  const parent = document.getElementById("parentBox");
+  parent.replaceChildren();
+}
+</script><hr>
+<h3>Task-37</h3>
+<input type="text" class="word-source" placeholder="First part...">
+<textarea class="word-source" placeholder="Second part..."></textarea>
+<input type="text" class="word-source" placeholder="Third part...">
+<p>Total Word Count: <span id="totalCount">0</span></p>
+<script>
+   const inputs = document.querySelectorAll('.word-source');
+  const totalDisplay = document.getElementById('totalCount');
+  function calculateTotalWords() {
+    let totalCount = 0;
+    inputs.forEach(input => {
+      const text = input.value.trim();
+      if (text !== "") {
+        const words = text.split(/\s+/).filter(word => word.length > 0);
+        totalCount += words.length;
+      }
+    });
+    totalDisplay.textContent = totalCount;
+  }
+  inputs.forEach(input => {
+    input.addEventListener('input', calculateTotalWords);
+  });
+</script><hr>
+<h3>Task-38</h3>
+<form id="userForm">
+  <fieldset id="formFields">
+    <label>Name: <input type="text" name="username"></label><br>
+    <label>Email: <input type="email" name="email"></label><br>
+    <button type="submit">Submit Data</button>
+  </fieldset>
+</form>
+<button id="toggleBtn" onclick="toggleForm()">Lock Form</button>
+<script>
+function toggleForm() {
+  const fieldset = document.getElementById("formFields");
+  const btn = document.getElementById("toggleBtn");
+  fieldset.disabled = !fieldset.disabled;
+  btn.textContent = fieldset.disabled ? "Unlock Form" : "Lock Form";
+}
+</script><hr>
+<h3>Task-39</h3>
+<h1>Form Data Page</h1>
+    <p>Try refreshing this page after typing in the box below.</p>    
+    <input type="text" placeholder="Type something to activate warning...">
+    <script>
+               window.addEventListener('beforeunload', (event) => {
+                event.preventDefault();
+            event.returnValue = ''; 
+        });
+    </script><hr>
+    <h3>Task-40</h3>
+     <header>
+        <h1>2026 Tech Journal</h1>
+        <nav>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Articles</a></li>
+                <li><a href="#">About</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+              <article id="main-content">
+            <h2>The Future of Web Semantics</h2>
+            <p>In 2026, search engines prioritize content wrapped in proper semantic tags...</p>
+            <button onclick="updateStatus()">Update Status</button>
+        </article>
+        <aside>
+            <h3>Related Links</h3>
+            <ul>
+                <li><a href="developer.mozilla.org">MDN Semantics Guide</a></li>
+                <li><a href="www.w3.org">W3C HTML5 Standard</a></li>
+            </ul>
+        </aside>
+    </main>
+    <footer>
+        <p>&copy; 2026 Semantic Layout Demo. All rights reserved.</p>
+    </footer>
+    <script>
+              function updateStatus() {
+            const article = document.getElementById('main-content');
+            article.style.backgroundColor = "#d1e7dd";
+            console.log("Article status updated for 2026.");
+        }
+    </script><hr>
+    <h3>Task-41</h3>
+    <button onclick="toggleAllSections()">Show/Hide Sections</button>
+<section class="toggle-section content-to-hide">
+  <h2>Section 1</h2>
+  <p>This is the first section of content.</p>
+</section>
+<section class="toggle-section content-to-hide">
+  <h2>Section 2</h2>
+  <p>This is the second section of content.</p>
+</section>
+<section class="toggle-section content-to-hide">
+  <h2>Section 3</h2>
+  <p>This is the third section of content.</p>
+</section>
+<script>
+  function toggleAllSections() {
+       const sections = document.querySelectorAll('.content-to-hide');
+    sections.forEach(section => {
+      section.classList.toggle('hidden');
+    });  }
+</script><hr>
+<h3>Task-42</h3>
+<input type="text" id="userInput" placeholder="Enter text here..." oninput="handleTitleCase(this)">
+<p>Output: <span id="outputResult"></span></p>
+<script>
+function handleTitleCase(input) {
+  const resultDisplay = document.getElementById('outputResult');
+  resultDisplay.textContent = toTitleCase(input.value);
+}
+function toTitleCase(str) {
+  if (!str) return ""; 
+  return str
+    .toLowerCase()                     
+    .replace(/\b\w/g, (char) => {     
+      return char.toUpperCase();       
+    });
+}
+</script><hr>
+<h3>Task-43</h3>
+<button onclick="updateBackgroundByTime()">Sync Background to Time</button>
+<script>
+function updateBackgroundByTime() {
+  const body = document.body;
+  const hour = new Date().getHours(); 
+   body.style.backgroundColor = "";
+  if (hour >= 5 && hour < 12) {
+     body.style.backgroundColor = "#F2D7D5";
+  } else if (hour >= 12 && hour < 18) {
+    body.style.backgroundColor = "#FFE4C4"; 
+  } else if (hour >= 18 && hour < 21) {
+    body.style.backgroundColor = "#DCDCDC"; 
+  } else {
+    body.style.backgroundColor = "#2C3E50";
+  }
+}
+window.onload = updateBackgroundByTime;
+</script><hr>
+<h3>Task-44</h3>
+ <div id="status-msg"></div>
+    <h1>Application Content</h1>
+    <p>Disconnect your internet to see the offline alert, then reconnect.</p>
+    <script>
+        const statusBox = document.getElementById('status-msg');
+        window.addEventListener('online', () => {
+            statusBox.textContent = "You are back online! Syncing data...";
+            statusBox.className = "online-style";
+            statusBox.style.display = "block";
+            setTimeout(() => { statusBox.style.display = "none"; }, 3000);
+        });
+        window.addEventListener('offline', () => {
+            statusBox.textContent = "Connection lost. Working in offline mode.";
+            statusBox.className = "offline-style";
+            statusBox.style.display = "block";
+        });
+        if (!navigator.onLine) {
+            statusBox.textContent = "You are currently offline.";
+            statusBox.className = "offline-style";
+            statusBox.style.display = "block";
+        }
+    </script><hr>
+    <h3>Task-45</h3>
+<form id="myform">
+  <input type="text" placeholder="Required Name" required>
+  <input type="email" placeholder="Required Email" required>
+  <input type="text" placeholder="Optional Field">   
+  <button type="button" onclick="highlightRequired()">Highlight Mandatory</button>
+</form>
+<script>
+function highlightRequired() {
+  const requiredFields = document.querySelectorAll('[required]');
+  requiredFields.forEach(field => {
+    field.classList.toggle('highlight-required');
+  });
+}
+</script><hr>
+<h3>Task-46</h3>
+<div id="options">
+  <label><input type="checkbox" onchange="updateCount()"> Item 1</label><br>
+  <label><input type="checkbox" onchange="updateCount()"> Item 2</label><br>
+  <label><input type="checkbox" onchange="updateCount()"> Item 3</label>
+</div>
+<p>Total Checked: <span id="countDisplay">0</span></p>
+<script>
+function updateCount() {
+  const checkedBoxes = document.querySelectorAll('input[type="checkbox"]:checked');
+  document.getElementById('countDisplay').textContent = checkedBoxes.length;
+}
+</script><hr>
+<h3>Task-47</h3>
+<h1>Page Scroll Toggle</h1>
+    <p>Scroll down to see the length... then press the button to lock.</p>    
+    <button id="lockBtn" onclick="toggleScroll()">Disable Scroll</button>
+    <script>
+        function toggleScroll() {
+            const body = document.body;
+            const btn = document.getElementById('lockBtn');
+          const isLocked = body.classList.toggle('no-scroll');
+          btn.textContent = isLocked ? "Enable Scroll" : "Disable Scroll";
+        }
+    </script><hr>
+    <h3>Task-48</h3>
+     <div class="container">
+        <div class="column" id="left-col">
+            <h2>Left Column</h2>
+            <p>This is the first column of the layout.</p>
+            <button onclick="changeContent()">Update Right Column</button>
+        </div>
+        <div class="column" id="right-col">
+            <h2>Right Column</h2>
+            <p>This is the second column of the layout.</p>
+        </div>
+    </div>
+    <script>
+        function changeContent() {
+            const rightCol = document.getElementById('right-col');
+            rightCol.innerHTML = "<h2>Updated!</h2><p>The content was changed via JavaScript.</p>";
+            rightCol.style.backgroundColor = "pink";
+        }
+    </script><hr>
+    <h3>Task-49</h3>
+    <div class="copy-container">
+    <code id="textToCopy">Welcome to 2026 Code!</code>
+    <button onclick="copyAndNotify()">Copy Code</button>
+    <span id="copyMsg" class="success-msg">Copied!</span>
+</div>
+<script>
+    async function copyAndNotify() {
+        const text = document.getElementById('textToCopy').innerText;
+        const msg = document.getElementById('copyMsg');
+try {
+            await navigator.clipboard.writeText(text);
+            msg.style.display = 'inline';
+            setTimeout(() => {
+                msg.style.display = 'none';
+            }, 2000);
+        } catch (err) {
+            console.error('Failed to copy: ', err);
+        }
+    }
+</script><hr>
+<h3>Task-50</h3>
+ <h1>Meta Description Updater</h1>
+    <button onclick="updateMetaDescription()">Change Description</button>
+    <script>
+        function updateMetaDescription() {
+            const metaDescription = document.querySelector('meta[name="description"]');            
+            if (metaDescription) {
+                const newContent = "Successfully updated to a new 2026 SEO-friendly description!";
+                metaDescription.setAttribute('content', newContent);
+                
+                console.log("Updated Description:", metaDescription.getAttribute('content'));
+                alert("Meta description has been updated!");
+            }
+        }
+    </script>
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>
